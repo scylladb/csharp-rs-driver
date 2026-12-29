@@ -4,13 +4,14 @@ on:
   pull_request_target:
     types: [opened, edited, ready_for_review, review_requested, labeled, unlabeled, closed]
 
-permissions:
-  contents: read
-  pull-requests: write
-  issues: write
+permissions: {}
 
 jobs:
   jira-sync:
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
     uses: scylladb/github-automation/.github/workflows/main_pr_events_jira_sync.yml@09fedfc0b53451f79337bb85f952c422f33ce1df # main
     with:
       caller_action: ${{ github.event.action }}
