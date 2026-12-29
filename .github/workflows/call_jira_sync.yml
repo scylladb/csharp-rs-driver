@@ -12,7 +12,7 @@ jobs:
       contents: read
       pull-requests: write
       issues: write
-    uses: scylladb/github-automation/.github/workflows/main_pr_events_jira_sync.yml@09fedfc0b53451f79337bb85f952c422f33ce1df # main
+    uses: scylladb/github-automation/.github/workflows/main_pr_events_jira_sync.yml@2410a588eb604bcec7d8cb69e7f9adf23550ddff # main
     with:
       caller_action: ${{ github.event.action }}
     secrets:
