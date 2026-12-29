@@ -3,6 +3,10 @@
   "extends": [
     "config:recommended"
   ],
+  "commitBodyTable": true,
+  "prBodyTemplate": "{{{header}}}{{{table}}}{{{warnings}}}{{{notes}}}",
+  "prBodyColumns": ["Package", "Type", "Update", "Change", "Pending", "Release notes"],
+  "prBodyDefinitions": {"Release notes": "{{#each releases}}{{#if releaseNotes.url}}[{{{version}}}]({{{releaseNotes.url}}}) {{/if}}{{/each}}"},
   "ignoreDeps": [
     "Microsoft.NET.Test.Sdk"
   ],
@@ -10,12 +14,8 @@
     {
       "matchManagers": ["github-actions"],
       "pinDigests": true,
-      "minimumReleaseAge": "90 days"
-    },
-    {
-      "matchManagers": ["github-actions"],
-      "matchPackageNames": ["actions/setup-python"],
-      "enabled": false
+      "schedule": ["* * * * 6"],
+      "minimumReleaseAge": "60 days"
     }
   ]
 }
